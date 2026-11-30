@@ -1,9 +1,29 @@
 import { Component } from '@angular/core';
 
+import {
+  RouterOutlet,
+  RouterLink,
+} from '@angular/router';
+
 @Component({
-  selector: 'app-admin-layout',
-  imports: [],
-  templateUrl: './admin-layout.html',
-  styleUrl: './admin-layout.scss',
+
+  selector:
+    'app-admin-layout',
+
+  standalone: true,
+
+  imports: [
+    RouterOutlet,
+    RouterLink,
+  ],
+
+  templateUrl:
+    './admin-layout.html',
+
+  styleUrl:
+    './admin-layout.scss',
+
 })
-export class AdminLayoutComponent {}
+export class AdminLayoutComponent {
+
+}

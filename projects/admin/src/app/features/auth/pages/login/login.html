@@ -1,1 +1,63 @@
-<p>login works!</p>
+<div class="login-container">
+
+  <div class="login-card">
+
+    <h1>
+      Combos Admin
+    </h1>
+
+    <p>
+      Iniciar sesión
+    </p>
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="login()">
+
+      <div class="field">
+
+        <label>
+          Correo
+        </label>
+
+        <input
+          type="text"
+          formControlName="username">
+
+      </div>
+
+      <div class="field">
+
+        <label>
+          Contraseña
+        </label>
+
+        <input
+          type="password"
+          formControlName="password">
+
+      </div>
+
+      <div
+        *ngIf="error"
+        class="error">
+
+        {{ error }}
+
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="loading">
+
+        {{ loading
+        ? 'Ingresando...'
+        : 'Ingresar' }}
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
