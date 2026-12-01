@@ -2,95 +2,88 @@
 
   <div>
 
-    <h1>Dashboard QR</h1>
-
-    <p>
-      Monitoreo de consumos y ventas activas
-    </p>
-
-  </div>
-
-
-  <div
-  class="cards"
-
-  *ngIf="summary">
-
-  <div class="card">
-
-    <span>
-      📱 QR Activos
-    </span>
-
-    <h2>
-      {{ summary.activeQrSales }}
-    </h2>
-
-  </div>
-
-  <div class="card">
-
-    <span>
-      🧾 Comandas Abiertas
-    </span>
-
-    <h2>
-      {{ summary.openOrders }}
-    </h2>
-
-  </div>
-
-  <div class="card">
-
-    <span>
-      🍽️ Mesas Ocupadas
-    </span>
-
-    <h2>
-      {{ summary.occupiedTables }}
-    </h2>
-
-  </div>
-
-  <div class="card">
-
-    <span>
-      🚚 Entregas Hoy
-    </span>
-
-    <h2>
-      {{ summary.deliveriesToday }}
-    </h2>
-
-  </div>
-
-  <div class="card">
-
-  <span>
-    🍺 Combos Activos
-  </span>
-
-    <h2>
-      {{ summary.activeCombos }}
-    </h2>
-
-  </div>
-
-  <div class="card">
-
-  <span>
-    ⏳ Pendientes
-  </span>
-
-    <h2>
-      {{ summary.pendingUnits }}
-    </h2>
+      <h1>Dashboard QR</h1>
+      <p>
+        Monitoreo de consumos y ventas activas
+      </p>
 
   </div>
 
 
+  <div class="cards" *ngIf="summary">
 
+    <div class="card">
 
+      <span>
+        📱 QR Activos
+      </span>
+
+      <h2>
+        {{ summary.activeQrSales }}
+      </h2>
+
+    </div>
+
+    <div class="card">
+
+      <span>
+        🧾 Comandas Abiertas
+      </span>
+
+      <h2>
+        {{ summary.openOrders }}
+      </h2>
+
+    </div>
+
+    <div class="card">
+
+      <span>
+        🍽️ Mesas Ocupadas
+      </span>
+
+      <h2>
+        {{ summary.occupiedTables }}
+      </h2>
+
+    </div>
+
+    <div class="card">
+
+      <span>
+        🚚 Entregas Hoy
+      </span>
+
+      <h2>
+        {{ summary.deliveriesToday }}
+      </h2>
+
+    </div>
+
+    <div class="card">
+
+      <span>
+        🍺 Combos Activos
+      </span>
+
+      <h2>
+        {{ summary.activeCombos }}
+      </h2>
+
+    </div>
+
+    <div class="card">
+
+      <span>
+        ⏳ Pendientes
+      </span>
+
+      <h2>
+        {{ summary.pendingUnits }}
+      </h2>
+
+    </div>
+  </div>
 
 </div>
 
@@ -99,7 +92,7 @@
   <div class="section-header">
 
     <h2>
-      📱 Actividad Operativa QR
+      📱 Consumos QR Activos
     </h2>
 
   </div>
@@ -112,11 +105,13 @@
 
       <tr>
 
-        <th>Mesa</th>
-
-        <th>Comanda</th>
+        <th>Tipo</th>
 
         <th>Combo</th>
+
+        <th>Compradas</th>
+
+        <th>Entregadas</th>
 
         <th>Pendientes</th>
 
@@ -126,50 +121,72 @@
 
       <tbody>
 
-      <tr>
-
-        <td>M03</td>
-
-        <td>CMD-00004</td>
-
-        <td>CB001</td>
+      <tr
+        *ngFor="
+            let sale
+            of activeQrSales
+          ">
 
         <td>
-          <span class="pending-badge">
-            4
-          </span>
+
+            <span
+              class="sale-type"
+
+              [class.direct]="
+                sale.saleType === 'DIRECT'
+              "
+
+              [class.order]="
+                sale.saleType === 'ORDER'
+              ">
+
+              {{
+                sale.saleType === 'DIRECT'
+                  ? '📱 Directa'
+                  : '🍽 Mesa'
+              }}
+
+            </span>
+
         </td>
 
-      </tr>
-
-      <tr>
-
-        <td>M05</td>
-
-        <td>CMD-00007</td>
-
-        <td>CB002</td>
-
         <td>
-          <span class="pending-badge">
-            2
-          </span>
+
+          <strong>
+            {{ sale.comboName }}
+          </strong>
+
+          <br>
+
+          <small>
+            {{ sale.comboCode }}
+          </small>
+
         </td>
 
-      </tr>
+        <td>
 
-      <tr>
+          {{ sale.totalUnits }}
 
-        <td>M08</td>
-
-        <td>CMD-00010</td>
-
-        <td>CB001</td>
+        </td>
 
         <td>
-          <span class="pending-badge">
-            6
-          </span>
+
+          {{ sale.deliveredUnits }}
+
+        </td>
+
+        <td>
+
+            <span
+              class="pending-badge">
+
+              {{
+                sale.pendingUnits
+              }}
+
+            </span>
+
         </td>
 
       </tr>

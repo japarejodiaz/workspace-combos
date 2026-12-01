@@ -118,3 +118,31 @@ td {
   font-weight: 600;
 
 }
+
+.sale-type {
+
+  padding: .3rem .8rem;
+
+  border-radius: 999px;
+
+  font-size: .85rem;
+
+  font-weight: 600;
+
+}
+
+.sale-type.direct {
+
+  background: #e8f0fe;
+
+  color: #1a73e8;
+
+}
+
+.sale-type.order {
+
+  background: #fef7e0;
+
+  color: #b06000;
+
+}

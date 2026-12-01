@@ -1,22 +1,27 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule }
+  from '@angular/common';
 import { DashboardService }
   from '../../../../core/services/dashboard.service';
 import { DashboardSummary }
   from '../../../../core/models/dashboard-summary.model';
-import { CommonModule }
-  from '@angular/common';
+import { ActiveQrSale }
+  from '../../../../core/models/active-qr-sale.model';
+
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './dashboard.html',
-  styleUrl: './dashboard.scss',
+  styleUrls: ['./dashboard.scss'],
 })
 export class DashboardComponent
   implements OnInit {
 
   summary?: DashboardSummary;
+  activeQrSales:
+    ActiveQrSale[] = [];
 
   constructor(
 
@@ -27,8 +32,14 @@ export class DashboardComponent
   ngOnInit(): void {
 
     this.loadSummary();
+    this.loadActiveQrSales();
 
   }
+
+  /**
+   * Loads the dashboard summary from the dashboard service and updates the component's state.
+   * @private
+   */
 
   private loadSummary(): void {
 
@@ -57,6 +68,36 @@ export class DashboardComponent
             );
 
           },
+
+      });
+
+  }
+
+  /**
+   * Loads the active QR sales from the dashboard service and updates the component's state.
+   * @private
+   */
+
+  private loadActiveQrSales(): void {
+
+    this.dashboardService
+      .getActiveQrSales()
+      .subscribe({
+
+        next: sales => {
+
+          this.activeQrSales =
+            sales;
+
+        },
+
+        error: error => {
+
+          console.error(
+            error,
+          );
+
+        },
 
       });
 

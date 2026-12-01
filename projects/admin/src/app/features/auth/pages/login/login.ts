@@ -114,7 +114,7 @@ export class LoginComponent implements OnInit {
       this.form.invalid
     ) {
       console.log(
-        'FORMIULARIO INVALIDO'
+        'FORMULARIO INVALIDO'
       );
 
       this.form.markAllAsTouched();
