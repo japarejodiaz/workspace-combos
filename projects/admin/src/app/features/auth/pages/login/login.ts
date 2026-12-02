@@ -96,9 +96,9 @@ export class LoginComponent implements OnInit {
         .isAuthenticated()
     ) {
 
-      this.router.navigate([
+      this.router.navigateByUrl(
         '/dashboard',
-      ]);
+      );
 
     }
 
@@ -159,9 +159,17 @@ export class LoginComponent implements OnInit {
               response.accessToken,
             );
 
-          this.router.navigate([
-            '/dashboard',
-          ]);
+          console.log(
+            'TOKEN GUARDADO'
+          );
+
+          setTimeout(() => {
+
+            this.router.navigateByUrl(
+              '/dashboard',
+            );
+
+          }, 100);
 
         },
 

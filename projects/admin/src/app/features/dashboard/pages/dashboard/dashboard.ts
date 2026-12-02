@@ -7,6 +7,10 @@ import { DashboardSummary }
   from '../../../../core/models/dashboard-summary.model';
 import { ActiveQrSale }
   from '../../../../core/models/active-qr-sale.model';
+import {
+  ChangeDetectorRef,
+} from '@angular/core';
+
 
 
 @Component({
@@ -20,16 +24,25 @@ export class DashboardComponent
   implements OnInit {
 
   summary?: DashboardSummary;
-  activeQrSales:
-    ActiveQrSale[] = [];
+  activeQrSales:  ActiveQrSale[] = [];
+  loadingSummary = true;
+  loadingSales = true;
+
+
+  public readonly debugId = Math.random().toString(36).substring(2, 15);
 
   constructor(
 
     private readonly dashboardService: DashboardService,
+    private readonly cdr: ChangeDetectorRef,
+
+
+
 
   ) {}
 
   ngOnInit(): void {
+
 
     this.loadSummary();
     this.loadActiveQrSales();
@@ -50,13 +63,23 @@ export class DashboardComponent
         next:
           summary => {
 
-            console.log(
-            'Dashboard Summary:',  summary,
-            );
+            if (!summary) {
 
+              console.warn(
+                'SUMMARY VACIO IGNORADO'
+              );
+
+              return;
+
+            }
 
             this.summary =
               summary;
+
+            this.cdr.detectChanges();
+
+            this.loadingSummary =
+              false;
 
           },
 
@@ -66,6 +89,9 @@ export class DashboardComponent
             console.error(
               error,
             );
+
+            this.loadingSummary =
+              false;
 
           },
 
@@ -86,8 +112,23 @@ export class DashboardComponent
 
         next: sales => {
 
+          if (!sales?.length) {
+
+            console.warn(
+              'ACTIVE SALES VACIO IGNORADO'
+            );
+
+            return;
+
+          }
+
           this.activeQrSales =
             sales;
+
+          this.cdr.detectChanges();
+
+          this.loadingSales =
+            false;
 
         },
 
@@ -96,6 +137,9 @@ export class DashboardComponent
           console.error(
             error,
           );
+
+          this.loadingSales =
+            false;
 
         },
 

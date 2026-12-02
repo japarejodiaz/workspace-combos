@@ -39,9 +39,7 @@ export class DashboardService {
 
   getActiveQrSales() {
 
-    return this.http.get<
-      ActiveQrSale[]
-    >(
+    return this.http.get<ActiveQrSale[]>(
 
       `${environment.apiUrl}/dashboard/active-qr-sales`,
 

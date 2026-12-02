@@ -2,90 +2,104 @@
 
   <div>
 
-      <h1>Dashboard QR</h1>
-      <p>
-        Monitoreo de consumos y ventas activas
-      </p>
+    <h1>
+      Dashboard QR
+    </h1>
 
-  </div>
+    <p>
+      Monitoreo de consumos y ventas activas
+    </p>
 
-
-  <div class="cards" *ngIf="summary">
-
-    <div class="card">
-
-      <span>
-        📱 QR Activos
-      </span>
-
-      <h2>
-        {{ summary.activeQrSales }}
-      </h2>
-
-    </div>
-
-    <div class="card">
-
-      <span>
-        🧾 Comandas Abiertas
-      </span>
-
-      <h2>
-        {{ summary.openOrders }}
-      </h2>
-
-    </div>
-
-    <div class="card">
-
-      <span>
-        🍽️ Mesas Ocupadas
-      </span>
-
-      <h2>
-        {{ summary.occupiedTables }}
-      </h2>
-
-    </div>
-
-    <div class="card">
-
-      <span>
-        🚚 Entregas Hoy
-      </span>
-
-      <h2>
-        {{ summary.deliveriesToday }}
-      </h2>
-
-    </div>
-
-    <div class="card">
-
-      <span>
-        🍺 Combos Activos
-      </span>
-
-      <h2>
-        {{ summary.activeCombos }}
-      </h2>
-
-    </div>
-
-    <div class="card">
-
-      <span>
-        ⏳ Pendientes
-      </span>
-
-      <h2>
-        {{ summary.pendingUnits }}
-      </h2>
-
-    </div>
   </div>
 
 </div>
+
+<div
+  class="cards"
+  *ngIf="!loadingSummary">
+
+  <div class="card">
+
+    <span>
+      📱 QR Activos
+    </span>
+
+    <h2>
+      {{ summary?.activeQrSales }}
+    </h2>
+
+  </div>
+
+  <div class="card">
+
+    <span>
+      🧾 Comandas Abiertas
+    </span>
+
+    <h2>
+      {{ summary?.openOrders }}
+    </h2>
+
+  </div>
+
+  <div class="card">
+
+    <span>
+      🍽️ Mesas Ocupadas
+    </span>
+
+    <h2>
+      {{ summary?.occupiedTables }}
+    </h2>
+
+  </div>
+
+  <div class="card">
+
+    <span>
+      🚚 Entregas Hoy
+    </span>
+
+    <h2>
+      {{ summary?.deliveriesToday }}
+    </h2>
+
+  </div>
+
+  <div class="card">
+
+    <span>
+      🍺 Combos Activos
+    </span>
+
+    <h2>
+      {{ summary?.activeCombos }}
+    </h2>
+
+  </div>
+
+  <div class="card">
+
+    <span>
+      ⏳ Pendientes
+    </span>
+
+    <h2>
+      {{ summary?.pendingUnits }}
+    </h2>
+
+  </div>
+
+</div>
+
+<div
+  *ngIf="loadingSummary"
+  class="loading-panel">
+
+  Cargando Dashboard...
+
+</div>
+
 
 <section class="activity-section">
 
@@ -97,7 +111,19 @@
 
   </div>
 
-  <div class="activity-card">
+  <div
+    *ngIf="loadingSales"
+    class="loading-panel">
+
+    Cargando consumos QR...
+
+  </div>
+
+  <div
+    *ngIf="
+      !loadingSales
+    "
+    class="activity-card">
 
     <table>
 
@@ -123,30 +149,30 @@
 
       <tr
         *ngFor="
-            let sale
-            of activeQrSales
-          ">
+          let sale
+          of activeQrSales
+        ">
 
         <td>
 
-            <span
-              class="sale-type"
+          <span
+            class="sale-type"
 
-              [class.direct]="
-                sale.saleType === 'DIRECT'
-              "
+            [class.direct]="
+              sale.saleType === 'DIRECT'
+            "
 
-              [class.order]="
-                sale.saleType === 'ORDER'
-              ">
+            [class.order]="
+              sale.saleType === 'ORDER'
+            ">
 
-              {{
-                sale.saleType === 'DIRECT'
-                  ? '📱 Directa'
-                  : '🍽 Mesa'
-              }}
+            {{
+              sale.saleType === 'DIRECT'
+                ? '📱 Directa'
+                : '🍽 Mesa'
+            }}
 
-            </span>
+          </span>
 
         </td>
 
@@ -165,27 +191,23 @@
         </td>
 
         <td>
-
           {{ sale.totalUnits }}
-
         </td>
 
         <td>
-
           {{ sale.deliveredUnits }}
-
         </td>
 
         <td>
 
-            <span
-              class="pending-badge">
+          <span
+            class="pending-badge">
 
-              {{
-                sale.pendingUnits
-              }}
+            {{
+              sale.pendingUnits
+            }}
 
-            </span>
+          </span>
 
         </td>
 
@@ -195,6 +217,17 @@
 
     </table>
 
+    <div
+      *ngIf="
+        activeQrSales.length === 0
+      "
+      class="empty-state">
+
+      No existen consumos QR activos.
+
+    </div>
+
   </div>
 
 </section>
+
