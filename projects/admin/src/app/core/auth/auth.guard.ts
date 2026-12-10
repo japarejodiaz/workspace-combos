@@ -22,19 +22,8 @@ export const authGuard:
       TokenService,
     );
 
-  if (
-    tokenService
-      .isAuthenticated()
-  ) {
-
-    return true;
-
-  }
-
-  router.navigate([
-    '/login',
-  ]);
-
-  return false;
+  return tokenService.isAuthenticated()
+    ? true
+    : router.createUrlTree(['/login']);
 
 };

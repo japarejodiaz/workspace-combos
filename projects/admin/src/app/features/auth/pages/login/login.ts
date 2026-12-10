@@ -66,27 +66,9 @@ export class LoginComponent implements OnInit {
 
   error = '';
 
-  form = this.fb.group({
-
-    username: [
-
-      '',
-
-      [
-        Validators.required,
-        // Validators.email,
-      ],
-
-    ],
-
-    password: [
-
-      '',
-
-      Validators.required,
-
-    ],
-
+  form = this.fb.nonNullable.group({
+    username: ['', Validators.required],
+    password: ['', Validators.required],
   });
 
   ngOnInit(): void {
@@ -95,46 +77,17 @@ export class LoginComponent implements OnInit {
       this.tokenService
         .isAuthenticated()
     ) {
-
-      this.router.navigateByUrl(
-        '/dashboard',
-      );
-
+      void this.router.navigateByUrl('/dashboard');
     }
 
   }
 
   login(): void {
 
-    console.log(
-      'LOGIN EJECUTADO'
-    );
-
     if (
       this.form.invalid
     ) {
-      console.log(
-        'FORMULARIO INVALIDO'
-      );
-
       this.form.markAllAsTouched();
-
-      console.log(
-        this.form.value,
-      );
-
-      console.log(
-        this.form.errors,
-      );
-
-      console.log(
-        this.form.controls.username.errors,
-      );
-
-      console.log(
-        this.form.controls.password.errors,
-      );
-
       return;
 
     }
@@ -143,8 +96,8 @@ export class LoginComponent implements OnInit {
 
     this.error = '';
 
-    const request =
-      this.form.getRawValue() as LoginRequest;
+    const request: LoginRequest =
+      this.form.getRawValue();
 
     this.authService
       .login(
@@ -159,18 +112,7 @@ export class LoginComponent implements OnInit {
               response.accessToken,
             );
 
-          console.log(
-            'TOKEN GUARDADO'
-          );
-
-          setTimeout(() => {
-
-            this.router.navigateByUrl(
-              '/dashboard',
-            );
-
-          }, 100);
-
+          void this.router.navigateByUrl('/dashboard');
         },
 
         error: () => {

@@ -1,17 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule }
-  from '@angular/common';
-import { DashboardService }
-  from '../../../../core/services/dashboard.service';
-import { DashboardSummary }
-  from '../../../../core/models/dashboard-summary.model';
-import { ActiveQrSale }
-  from '../../../../core/models/active-qr-sale.model';
-import {
-  ChangeDetectorRef,
-} from '@angular/core';
-
-
+import { CommonModule } from '@angular/common';
+import { ChangeDetectorRef } from '@angular/core';
+import { DashboardService } from '../../../../core/services/dashboard.service';
+import { DashboardSummary } from '../../../../core/models/dashboard-summary.model';
+import { ActiveQrSale } from '../../../../core/models/active-qr-sale.model';
 
 @Component({
   selector: 'app-dashboard',
@@ -24,29 +16,18 @@ export class DashboardComponent
   implements OnInit {
 
   summary?: DashboardSummary;
-  activeQrSales:  ActiveQrSale[] = [];
+  activeQrSales: ActiveQrSale[] = [];
   loadingSummary = true;
   loadingSales = true;
 
-
-  public readonly debugId = Math.random().toString(36).substring(2, 15);
-
   constructor(
-
     private readonly dashboardService: DashboardService,
     private readonly cdr: ChangeDetectorRef,
-
-
-
-
   ) {}
 
   ngOnInit(): void {
-
-
     this.loadSummary();
     this.loadActiveQrSales();
-
   }
 
   /**
@@ -55,48 +36,20 @@ export class DashboardComponent
    */
 
   private loadSummary(): void {
-
     this.dashboardService
       .getSummary()
       .subscribe({
-
-        next:
-          summary => {
-
-            if (!summary) {
-
-              console.warn(
-                'SUMMARY VACIO IGNORADO'
-              );
-
-              return;
-
-            }
-
-            this.summary =
-              summary;
-
-            this.cdr.detectChanges();
-
-            this.loadingSummary =
-              false;
-
-          },
-
-        error:
-          error => {
-
-            console.error(
-              error,
-            );
-
-            this.loadingSummary =
-              false;
-
-          },
-
+        next: summary => {
+          this.summary = summary;
+          this.loadingSummary = false;
+          this.cdr.markForCheck();
+        },
+        error: error => {
+          console.error('Error al cargar el resumen del dashboard', error);
+          this.loadingSummary = false;
+          this.cdr.markForCheck();
+        },
       });
-
   }
 
   /**
@@ -105,46 +58,19 @@ export class DashboardComponent
    */
 
   private loadActiveQrSales(): void {
-
     this.dashboardService
       .getActiveQrSales()
       .subscribe({
-
         next: sales => {
-
-          if (!sales?.length) {
-
-            console.warn(
-              'ACTIVE SALES VACIO IGNORADO'
-            );
-
-            return;
-
-          }
-
-          this.activeQrSales =
-            sales;
-
-          this.cdr.detectChanges();
-
-          this.loadingSales =
-            false;
-
+          this.activeQrSales = sales ?? [];
+          this.loadingSales = false;
+          this.cdr.markForCheck();
         },
-
         error: error => {
-
-          console.error(
-            error,
-          );
-
-          this.loadingSales =
-            false;
-
+          console.error('Error al cargar las ventas QR activas', error);
+          this.loadingSales = false;
+          this.cdr.markForCheck();
         },
-
       });
-
   }
-
 }

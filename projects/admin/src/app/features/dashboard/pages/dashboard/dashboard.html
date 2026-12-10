@@ -120,9 +120,7 @@
   </div>
 
   <div
-    *ngIf="
-      !loadingSales
-    "
+    *ngIf="!loadingSales"
     class="activity-card">
 
     <table>
@@ -147,11 +145,7 @@
 
       <tbody>
 
-      <tr
-        *ngFor="
-          let sale
-          of activeQrSales
-        ">
+      <tr *ngFor="let sale of activeQrSales">
 
         <td>
 
@@ -230,4 +224,3 @@
   </div>
 
 </section>
-
