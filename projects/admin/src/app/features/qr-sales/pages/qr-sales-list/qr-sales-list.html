@@ -1,1 +1,206 @@
-<p>qr-sales-list works!</p>
+<div
+  class="page-header">
+
+  <div class="cards">
+
+    <div class="card">
+
+    <span>
+      📱 Ventas Activas
+    </span>
+
+      <h2>
+        {{ totalSales }}
+      </h2>
+
+    </div>
+
+    <div class="card">
+
+    <span>
+      ⏳ Pendientes
+    </span>
+
+      <h2>
+        {{ totalPendingUnits }}
+      </h2>
+
+    </div>
+
+    <div class="card">
+
+    <span>
+      📱 Directas
+    </span>
+
+      <h2>
+        {{ directSales }}
+      </h2>
+
+    </div>
+
+    <div class="card">
+
+    <span>
+      🍽 Mesa
+    </span>
+
+      <h2>
+        {{ orderSales }}
+      </h2>
+
+    </div>
+
+  </div>
+
+  <div class="filters">
+
+    <button
+
+      (click)="
+      selectedSaleType =
+      'ALL'
+    ">
+
+      Todas
+
+    </button>
+
+    <button
+
+      (click)="
+      selectedSaleType =
+      'DIRECT'
+    ">
+
+      Directas
+
+    </button>
+
+    <button
+
+      (click)="
+      selectedSaleType =
+      'ORDER'
+    ">
+
+      Mesas
+
+    </button>
+
+  </div>
+
+  <div>
+
+    <h1>
+      Ventas QR
+    </h1>
+
+    <p>
+      Consumos QR activos.
+    </p>
+
+  </div>
+
+</div>
+
+<div
+  *ngIf="loading">
+
+  Cargando ventas QR...
+
+</div>
+
+<div
+  *ngIf="!loading">
+
+  <table>
+
+    <thead>
+
+    <tr>
+
+      <th>Tipo</th>
+
+      <th>Mesa</th>
+
+      <th>Comanda</th>
+
+      <th>Combo</th>
+
+      <th>Compradas</th>
+
+      <th>Entregadas</th>
+
+      <th>Pendientes</th>
+
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    <tr
+      *ngFor=" let sale of filteredSales">
+
+      <td>
+
+          <span
+            class="sale-type"
+            [class.direct]="sale.saleType === 'DIRECT'"
+            [class.order]="sale.saleType === 'ORDER'">
+
+            {{
+              sale.saleType === 'DIRECT'
+                ? '📱 Directa'
+                : '🍽 Mesa'
+            }}
+
+          </span>
+
+      </td>
+
+      <td>
+
+        <span class="table-code">
+
+          {{ sale.tableCode ?? '--' }}
+
+        </span>
+
+      </td>
+
+      <td>
+        {{ sale.orderNumber ?? '--' }}
+      </td>
+
+      <td>
+        {{ sale.comboName }}
+      </td>
+
+      <td>
+        {{ sale.totalUnits }}
+      </td>
+
+      <td>
+        {{ sale.deliveredUnits }}
+      </td>
+
+      <td>
+
+        <span
+          class="pending-badge">
+
+          {{ sale.pendingUnits }}
+
+        </span>
+
+      </td>
+
+    </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

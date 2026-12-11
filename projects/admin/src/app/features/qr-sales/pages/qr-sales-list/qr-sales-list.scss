@@ -1,0 +1,238 @@
+.page-header {
+
+  margin-bottom: 2rem;
+
+}
+
+.page-header h1 {
+
+  margin: 0;
+
+  font-size: 2rem;
+
+  font-weight: 700;
+
+}
+
+.page-header p {
+
+  margin-top: .5rem;
+
+  color: #5f6368;
+
+}
+
+.activity-section {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 1rem;
+
+}
+
+.section-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+}
+
+.activity-card {
+
+  background: white;
+
+  border-radius: 16px;
+
+  padding: 1.5rem;
+
+  box-shadow:
+    0 2px 8px
+    rgba(
+      0,
+      0,
+      0,
+      .08
+    );
+
+  overflow-x: auto;
+
+}
+
+table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+}
+
+th {
+
+  text-align: left;
+
+  padding: 1rem;
+
+  color: #5f6368;
+
+  border-bottom:
+    1px solid #ececec;
+
+}
+
+td {
+
+  padding: 1rem;
+
+  border-bottom:
+    1px solid #f5f5f5;
+
+}
+
+.sale-type {
+
+  padding: .35rem .8rem;
+
+  border-radius: 999px;
+
+  font-size: .85rem;
+
+  font-weight: 600;
+
+}
+
+.sale-type.direct {
+
+  background: #e8f0fe;
+
+  color: #1a73e8;
+
+}
+
+.sale-type.order {
+
+  background: #fef7e0;
+
+  color: #b06000;
+
+}
+
+.pending-badge {
+
+  background: #fde7e9;
+
+  color: #b3261e;
+
+  padding: .35rem .75rem;
+
+  border-radius: 999px;
+
+  font-weight: 600;
+
+}
+
+.loading-panel {
+
+  background: white;
+
+  padding: 1rem;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 2px 8px
+    rgba(
+      0,
+      0,
+      0,
+      .08
+    );
+
+}
+
+.empty-state {
+
+  text-align: center;
+
+  padding: 2rem;
+
+  color: #5f6368;
+
+}
+.table-code {
+
+  font-weight: 600;
+
+  color: #1a73e8;
+
+}
+.cards {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(
+        200px,
+        1fr
+      )
+    );
+
+  gap: 1rem;
+
+  margin-bottom: 2rem;
+
+}
+.card {
+
+  background: white;
+
+  padding: 1.25rem;
+
+  border-radius: 16px;
+
+  box-shadow:
+
+    0 2px 8px
+
+    rgba(
+      0,
+      0,
+      0,
+      .08
+    );
+
+}
+.filters {
+
+  display: flex;
+
+  gap: .75rem;
+
+  margin-bottom: 1rem;
+
+}
+.filters button {
+
+  border: none;
+
+  padding:
+
+    .6rem 1rem;
+
+  border-radius:
+
+    999px;
+
+  cursor: pointer;
+
+  background:
+
+    #f1f3f4;
+
+}
