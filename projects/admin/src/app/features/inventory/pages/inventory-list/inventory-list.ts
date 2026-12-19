@@ -4,6 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-inventory-list',
   imports: [],
   templateUrl: './inventory-list.html',
-  styleUrl: './inventory-list.scss',
+  styleUrls: ['./inventory-list.scss'],
 })
-export class InventoryList {}
+export class InventoryListComponent {}

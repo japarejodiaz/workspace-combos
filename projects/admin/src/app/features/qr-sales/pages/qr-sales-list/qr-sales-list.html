@@ -1,13 +1,115 @@
-<div
-  class="page-header">
+<div class="qr-sales-page">
+
+  <!-- ENCABEZADO -->
+
+  <div class="page-header">
+
+    <div>
+      <h1>Ventas QR</h1>
+
+      <p>
+        Gestión de ventas y consumos de combos.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      [disabled]="loading"
+      (click)="loadSales()">
+      Actualizar
+    </button>
+
+  </div>
+
+
+  <!-- ULTIMA ACTUALIZACION -->
+
+  @if (lastRefresh) {
+
+    <div class="last-update">
+      Última actualización:
+      {{ lastRefresh | date:'dd/MM/yyyy HH:mm:ss' }}
+    </div>
+
+  }
+
+
+  <!-- FILTROS -->
+
+  <div class="filters">
+
+    <div class="filter-group">
+
+      <span class="filter-label">
+        Estado
+      </span>
+
+      <button
+        type="button"
+        [class.active]="selectedStatus === 'ALL'"
+        (click)="changeStatus('ALL')">
+        Todas
+      </button>
+
+      <button
+        type="button"
+        [class.active]="selectedStatus === 'OPEN'"
+        (click)="changeStatus('OPEN')">
+        Abiertas
+      </button>
+
+      <button
+        type="button"
+        [class.active]="selectedStatus === 'CLOSED'"
+        (click)="changeStatus('CLOSED')">
+        Cerradas
+      </button>
+
+    </div>
+
+
+    <div class="filter-group">
+
+      <span class="filter-label">
+        Tipo
+      </span>
+
+      <button
+        type="button"
+        [class.active]="selectedSaleType === 'ALL'"
+        (click)="changeSaleType('ALL')">
+        Todas
+      </button>
+
+      <button
+        type="button"
+        [class.active]="selectedSaleType === 'DIRECT'"
+        (click)="changeSaleType('DIRECT')">
+        Directas
+      </button>
+
+      <button
+        type="button"
+        [class.active]="selectedSaleType === 'ORDER'"
+        (click)="changeSaleType('ORDER')">
+        Mesas
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- INDICADORES -->
 
   <div class="cards">
 
     <div class="card">
 
-    <span>
-      📱 Ventas Activas
-    </span>
+      <span>
+        Ventas
+      </span>
 
       <h2>
         {{ totalSales }}
@@ -15,11 +117,12 @@
 
     </div>
 
+
     <div class="card">
 
-    <span>
-      ⏳ Pendientes
-    </span>
+      <span>
+        Unidades pendientes
+      </span>
 
       <h2>
         {{ totalPendingUnits }}
@@ -27,11 +130,38 @@
 
     </div>
 
+
     <div class="card">
 
-    <span>
-      📱 Directas
-    </span>
+      <span>
+        Unidades compradas
+      </span>
+
+      <h2>
+        {{ totalPurchasedUnits }}
+      </h2>
+
+    </div>
+
+
+    <div class="card">
+
+      <span>
+        Unidades entregadas
+      </span>
+
+      <h2>
+        {{ totalDeliveredUnits }}
+      </h2>
+
+    </div>
+
+
+    <div class="card">
+
+      <span>
+        Ventas directas
+      </span>
 
       <h2>
         {{ directSales }}
@@ -39,11 +169,12 @@
 
     </div>
 
+
     <div class="card">
 
-    <span>
-      🍽 Mesa
-    </span>
+      <span>
+        Ventas por mesa
+      </span>
 
       <h2>
         {{ orderSales }}
@@ -53,154 +184,211 @@
 
   </div>
 
-  <div class="filters">
 
-    <button
+  <!-- LISTADO DE VENTAS -->
 
-      (click)="
-      selectedSaleType =
-      'ALL'
-    ">
+  <section class="activity-section">
 
-      Todas
+    <div class="section-header">
 
-    </button>
+      <h2>
+        Listado de ventas QR
+      </h2>
 
-    <button
+    </div>
 
-      (click)="
-      selectedSaleType =
-      'DIRECT'
-    ">
 
-      Directas
+    <!-- ESTADO DE CARGA -->
 
-    </button>
+    @if (loading) {
 
-    <button
+      <div class="loading-panel">
+        Cargando ventas QR...
+      </div>
 
-      (click)="
-      selectedSaleType =
-      'ORDER'
-    ">
+    }
 
-      Mesas
 
-    </button>
+    <!-- ESTADO DE ERROR -->
 
-  </div>
+    @if (error && !loading) {
 
-  <div>
+      <div
+        class="error-panel"
+        role="alert">
 
-    <h1>
-      Ventas QR
-    </h1>
+        {{ error }}
 
-    <p>
-      Consumos QR activos.
-    </p>
+        <button
+          type="button"
+          (click)="loadSales()">
+          Reintentar
+        </button>
 
-  </div>
+      </div>
 
-</div>
+    }
 
-<div
-  *ngIf="loading">
 
-  Cargando ventas QR...
+    <!-- TABLA -->
 
-</div>
+    @if (!loading && !error) {
 
-<div
-  *ngIf="!loading">
+      <div class="activity-card">
 
-  <table>
+        <div class="table-container">
 
-    <thead>
+          <table>
 
-    <tr>
+            <thead>
 
-      <th>Tipo</th>
+            <tr>
+              <th>Tipo</th>
+              <th>Mesa</th>
+              <th>Comanda</th>
+              <th>Combo</th>
+              <th>Estado</th>
+              <th>Compradas</th>
+              <th>Entregadas</th>
+              <th>Pendientes</th>
+            </tr>
 
-      <th>Mesa</th>
+            </thead>
 
-      <th>Comanda</th>
 
-      <th>Combo</th>
+            <tbody>
 
-      <th>Compradas</th>
+              @for (sale of sales; track sale.id) {
 
-      <th>Entregadas</th>
+                <tr>
 
-      <th>Pendientes</th>
+                  <!-- TIPO DE VENTA -->
 
-    </tr>
+                  <td>
 
-    </thead>
+                    <span
+                      class="sale-type"
+                      [class.direct]="sale.saleType === 'DIRECT'"
+                      [class.order]="sale.saleType === 'ORDER'">
 
-    <tbody>
+                      @if (sale.saleType === 'DIRECT') {
+                        Directa
+                      } @else {
+                        Mesa
+                      }
 
-    <tr
-      *ngFor=" let sale of filteredSales">
+                    </span>
 
-      <td>
+                  </td>
 
-          <span
-            class="sale-type"
-            [class.direct]="sale.saleType === 'DIRECT'"
-            [class.order]="sale.saleType === 'ORDER'">
 
-            {{
-              sale.saleType === 'DIRECT'
-                ? '📱 Directa'
-                : '🍽 Mesa'
-            }}
+                  <!-- MESA -->
 
-          </span>
+                  <td>
 
-      </td>
+                    <span class="table-code">
+                      {{ sale.tableCode ?? '--' }}
+                    </span>
 
-      <td>
+                  </td>
 
-        <span class="table-code">
 
-          {{ sale.tableCode ?? '--' }}
+                  <!-- COMANDA -->
 
-        </span>
+                  <td>
+                    {{ sale.orderNumber ?? '--' }}
+                  </td>
 
-      </td>
 
-      <td>
-        {{ sale.orderNumber ?? '--' }}
-      </td>
+                  <!-- COMBO -->
 
-      <td>
-        {{ sale.comboName }}
-      </td>
+                  <td>
 
-      <td>
-        {{ sale.totalUnits }}
-      </td>
+                    <strong>
+                      {{ sale.comboName }}
+                    </strong>
 
-      <td>
-        {{ sale.deliveredUnits }}
-      </td>
+                    <br>
 
-      <td>
+                    <small>
+                      {{ sale.comboCode }}
+                    </small>
 
-        <span
-          class="pending-badge">
+                  </td>
 
-          {{ sale.pendingUnits }}
 
-        </span>
+                  <!-- ESTADO -->
 
-      </td>
+                  <td>
 
-    </tr>
+                    <span
+                      class="status-badge"
+                      [class.open]="sale.status === 'OPEN'"
+                      [class.closed]="sale.status === 'CLOSED'">
 
-    </tbody>
+                      @if (sale.status === 'OPEN') {
+                        Abierta
+                      } @else {
+                        Cerrada
+                      }
 
-  </table>
+                    </span>
+
+                  </td>
+
+
+                  <!-- COMPRADAS -->
+
+                  <td>
+                    {{ sale.totalUnits }}
+                  </td>
+
+
+                  <!-- ENTREGADAS -->
+
+                  <td>
+                    {{ sale.deliveredUnits }}
+                  </td>
+
+
+                  <!-- PENDIENTES -->
+
+                  <td>
+
+                    <span class="pending-badge">
+                      {{ sale.pendingUnits }}
+                    </span>
+
+                  </td>
+
+                </tr>
+
+              } @empty {
+
+                <tr>
+
+                  <td colspan="8">
+
+                    <div class="empty-state">
+                      No se encontraron ventas con los filtros seleccionados.
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    }
+
+  </section>
 
 </div>

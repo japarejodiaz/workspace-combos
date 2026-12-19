@@ -9,6 +9,11 @@ import { LoginComponent }
   from './features/auth/pages/login/login';
 import { authGuard } from './core/auth/auth.guard';
 import { QrSalesListComponent } from './features/qr-sales/pages/qr-sales-list/qr-sales-list';
+import { ProductListComponent } from './features/products/pages/product-list/product-list';
+
+import { InventoryListComponent } from './features/inventory/pages/inventory-list/inventory-list'
+import { QrSaleDetailComponent }
+  from './features/qr-sales/pages/qr-sale-detail/qr-sale-detail';
 
 export const routes: Routes = [
 
@@ -54,7 +59,19 @@ export const routes: Routes = [
 
         component:
         QrSalesListComponent,
-      }
+      },
+      {
+        path: 'products',
+        component: ProductListComponent,
+      },
+      {
+        path: 'qr-sales/:id',
+        component: QrSaleDetailComponent,
+      },
+      {
+        path: 'inventory',
+        component: InventoryListComponent,
+      },
 
     ],
 

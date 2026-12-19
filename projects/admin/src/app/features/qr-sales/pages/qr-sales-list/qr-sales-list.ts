@@ -4,205 +4,167 @@ import {
   OnInit,
 } from '@angular/core';
 
-import {
-  CommonModule,
-} from '@angular/common';
+import { CommonModule } from '@angular/common';
 
 import {
-  DashboardService,
-} from '../../../../core/services/dashboard.service';
+  QrSalesService,
+  ComboSaleFilters,
+} from '../../../../core/services/qr-sales.service';
 
-import {
-  ActiveQrSale,
-} from '../../../../core/models/active-qr-sale.model';
+import { ComboSale }
+  from '../../../../core/models/combo-sale.model';
+
+type SaleType = 'ALL' | 'DIRECT' | 'ORDER';
+
+type SaleStatus = 'ALL' | 'OPEN' | 'CLOSED';
 
 @Component({
-
-  selector:
-    'app-qr-sales-list',
-
+  selector: 'app-qr-sales-list',
   standalone: true,
-
-  imports: [
-    CommonModule,
-  ],
-
-  templateUrl:
-    './qr-sales-list.html',
-
-  styleUrls:
-    ['./qr-sales-list.scss'],
-
+  imports: [CommonModule],
+  templateUrl: './qr-sales-list.html',
+  styleUrls: ['./qr-sales-list.scss'],
 })
+export class QrSalesListComponent implements OnInit {
 
-export class QrSalesListComponent
-  implements OnInit {
+  sales: ComboSale[] = [];
 
-  sales:
-    ActiveQrSale[] = [];
+  loading = true;
 
-  loading =
-    true;
-  selectedSaleType =
-    'ALL';
+  error = '';
+
+  selectedSaleType: SaleType = 'ALL';
+
+  selectedStatus: SaleStatus = 'OPEN';
+
+  lastRefresh: Date | null = null;
 
   constructor(
-
-    private readonly dashboardService:
-                      DashboardService,
-
-    private readonly cdr:
-                      ChangeDetectorRef,
-
-  ) {
-    console.log(
-      'QR SALES COMPONENT'
-    );
-  }
+    private readonly qrSalesService: QrSalesService,
+    private readonly cdr: ChangeDetectorRef,
+  ) {}
 
   ngOnInit(): void {
-
     this.loadSales();
-
   }
 
-  private loadSales(): void {
+  loadSales(): void {
 
-    console.log('Loading active QR sales...');
+    this.loading = true;
+    this.error = '';
 
-    this.dashboardService
-      .getActiveQrSales()
+    const filters: ComboSaleFilters = {};
+
+    if (this.selectedSaleType !== 'ALL') {
+      filters.saleType = this.selectedSaleType;
+    }
+
+    if (this.selectedStatus !== 'ALL') {
+      filters.status = this.selectedStatus;
+    }
+
+    this.qrSalesService
+      .getSales(filters)
       .subscribe({
 
         next: sales => {
 
-          this.sales =
+          this.sales = [...(sales ?? [])]
+            .sort(
+              (a, b) =>
+                b.pendingUnits - a.pendingUnits,
+            );
 
-            [...(sales ?? [])]
+          this.lastRefresh = new Date();
 
-              .sort(
+          this.loading = false;
 
-                (a, b) =>
-
-                  b.pendingUnits -
-
-                  a.pendingUnits,
-
-              );
-
-          this.loading =
-            false;
-
-          this.cdr
-            .markForCheck();
-
+          this.cdr.markForCheck();
         },
 
         error: error => {
 
           console.error(
+            'Error al cargar ventas QR',
             error,
           );
 
-          this.loading =
-            false;
+          this.error =
+            'No fue posible cargar las ventas QR.';
 
-          this.cdr
-            .markForCheck();
+          this.loading = false;
 
+          this.cdr.markForCheck();
         },
 
       });
-
   }
 
-  get totalSales():
-    number {
+  changeSaleType(type: SaleType): void {
 
-    return this.sales
-      .length;
-
-  }
-
-  get totalPendingUnits():
-    number {
-
-    return this.sales
-      .reduce(
-
-        (
-          total,
-          sale,
-        ) =>
-
-          total +
-
-          sale.pendingUnits,
-
-        0,
-
-      );
-
-  }
-
-  get directSales():
-    number {
-
-    return this.sales
-      .filter(
-
-        sale =>
-
-          sale.saleType ===
-          'DIRECT',
-
-      )
-      .length;
-
-  }
-
-  get orderSales():
-    number {
-
-    return this.sales
-      .filter(
-
-        sale =>
-
-          sale.saleType ===
-          'ORDER',
-
-      )
-      .length;
-
-  }
-
-
-  get filteredSales() {
-
-    if (
-
-      this.selectedSaleType ===
-
-      'ALL'
-
-    ) {
-
-      return this.sales;
-
+    if (this.selectedSaleType === type) {
+      return;
     }
 
-    return this.sales.filter(
+    this.selectedSaleType = type;
 
-      sale =>
-
-        sale.saleType ===
-
-        this.selectedSaleType,
-
-    );
-
+    this.loadSales();
   }
 
+  changeStatus(status: SaleStatus): void {
+
+    if (this.selectedStatus === status) {
+      return;
+    }
+
+    this.selectedStatus = status;
+
+    this.loadSales();
+  }
+
+  get totalSales(): number {
+    return this.sales.length;
+  }
+
+  get totalPendingUnits(): number {
+
+    return this.sales.reduce(
+      (total, sale) =>
+        total + sale.pendingUnits,
+      0,
+    );
+  }
+
+  get totalPurchasedUnits(): number {
+
+    return this.sales.reduce(
+      (total, sale) =>
+        total + sale.totalUnits,
+      0,
+    );
+  }
+
+  get totalDeliveredUnits(): number {
+
+    return this.sales.reduce(
+      (total, sale) =>
+        total + sale.deliveredUnits,
+      0,
+    );
+  }
+
+  get directSales(): number {
+
+    return this.sales.filter(
+      sale => sale.saleType === 'DIRECT',
+    ).length;
+  }
+
+  get orderSales(): number {
+
+    return this.sales.filter(
+      sale => sale.saleType === 'ORDER',
+    ).length;
+  }
 
 }

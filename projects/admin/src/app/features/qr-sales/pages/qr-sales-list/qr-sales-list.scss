@@ -1,7 +1,22 @@
 .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
 
-  margin-bottom: 2rem;
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #202124;
+  }
 
+  p {
+    margin: 0.5rem 0 0;
+    font-size: 14px;
+    color: #5f6368;
+  }
 }
 
 .page-header h1 {
@@ -235,4 +250,80 @@ td {
 
     #f1f3f4;
 
+}
+.refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+  padding: 0.65rem 1.25rem;
+
+  background-color: #1a73e8;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: #1557b0;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+
+  margin: 1rem 0 1.5rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+
+  button {
+    min-height: 36px;
+    padding: 0.5rem 1rem;
+
+    background: #ffffff;
+    color: #5f6368;
+
+    border: 1px solid #dadce0;
+    border-radius: 20px;
+
+    font-size: 14px;
+    cursor: pointer;
+
+    &.active {
+      background: #e8f0fe;
+      color: #1a73e8;
+      border-color: #1a73e8;
+      font-weight: 600;
+    }
+
+    &:hover:not(.active) {
+      background: #f1f3f4;
+    }
+  }
+}
+
+.filter-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5f6368;
+  margin-right: 0.5rem;
 }

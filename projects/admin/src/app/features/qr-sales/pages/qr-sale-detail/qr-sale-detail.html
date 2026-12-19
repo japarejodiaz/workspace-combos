@@ -1,0 +1,318 @@
+<div class="sale-detail-page">
+
+  <!-- ENCABEZADO -->
+
+  <div class="page-header">
+
+    <div>
+      <h1>Detalle de Venta QR</h1>
+
+      <p>
+        Información y seguimiento del consumo.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="back-button"
+      (click)="goBack()">
+      Volver a ventas
+    </button>
+
+  </div>
+
+
+  <!-- ESTADO DE CARGA -->
+
+  @if (loading) {
+
+    <div class="loading-panel">
+      Cargando información de la venta...
+    </div>
+
+  } @else if (error) {
+
+    <!-- ESTADO DE ERROR -->
+
+    <div class="error-panel" role="alert">
+
+      <p>{{ error }}</p>
+
+      <button
+        type="button"
+        class="back-button"
+        (click)="goBack()">
+        Regresar
+      </button>
+
+    </div>
+
+  } @else if (sale; as currentSale) {
+
+    <!-- INFORMACION DE LA VENTA -->
+
+    <section class="sale-info">
+
+      <div class="section-header">
+        <h2>Información de la venta</h2>
+      </div>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+
+          <span>Combo</span>
+
+          <strong>
+            {{ currentSale.comboName }}
+          </strong>
+
+        </div>
+
+        <div class="info-item">
+
+          <span>Código del combo</span>
+
+          <strong>
+            {{ currentSale.comboCode }}
+          </strong>
+
+        </div>
+
+        <div class="info-item">
+
+          <span>Tipo de venta</span>
+
+          <strong>
+            @if (currentSale.saleType === 'DIRECT') {
+              Venta directa
+            } @else {
+              Venta por mesa
+            }
+          </strong>
+
+        </div>
+
+        <div class="info-item">
+
+          <span>Estado</span>
+
+          <span
+            class="status-badge"
+            [class.open]="currentSale.status === 'OPEN'"
+            [class.closed]="currentSale.status === 'CLOSED'">
+
+            @if (currentSale.status === 'OPEN') {
+              Abierta
+            } @else {
+              Cerrada
+            }
+
+          </span>
+
+        </div>
+
+        <div class="info-item">
+
+          <span>Identificador de venta</span>
+
+          <strong class="sale-id">
+            {{ currentSale.id }}
+          </strong>
+
+        </div>
+
+
+        <!-- DATOS DE COMANDA -->
+
+        @if (currentSale.orderNumber) {
+
+          <div class="info-item">
+
+            <span>Comanda</span>
+
+            <strong>
+              {{ currentSale.orderNumber }}
+            </strong>
+
+          </div>
+
+        }
+
+
+        <!-- DATOS DE MESA -->
+
+        @if (currentSale.tableCode) {
+
+          <div class="info-item">
+
+            <span>Mesa</span>
+
+            <strong>
+              {{ currentSale.tableCode }}
+            </strong>
+
+          </div>
+
+        }
+
+      </div>
+
+    </section>
+
+
+    <!-- RESUMEN DE CONSUMO -->
+
+    <section class="consumption-section">
+
+      <div class="section-header">
+        <h2>Resumen de consumo</h2>
+      </div>
+
+      <div class="cards">
+
+        <div class="card">
+
+          <span>
+            Unidades compradas
+          </span>
+
+          <h2>
+            {{ currentSale.totalUnits }}
+          </h2>
+
+        </div>
+
+        <div class="card">
+
+          <span>
+            Unidades entregadas
+          </span>
+
+          <h2 class="success">
+            {{ currentSale.deliveredUnits }}
+          </h2>
+
+        </div>
+
+        <div class="card">
+
+          <span>
+            Unidades pendientes
+          </span>
+
+          <h2 class="pending">
+            {{ currentSale.pendingUnits }}
+          </h2>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- HISTORIAL DE ENTREGAS -->
+
+    <section class="sale-info">
+
+      <div class="section-header">
+        <h2>Historial de entregas</h2>
+      </div>
+
+      @if (loadingDeliveries) {
+
+        <div class="loading-panel">
+          Cargando historial de entregas...
+        </div>
+
+      } @else if (deliveriesError) {
+
+        <div class="error-panel" role="alert">
+          {{ deliveriesError }}
+        </div>
+
+      } @else if (deliveries.length === 0) {
+
+        <div class="empty-state">
+          No existen entregas registradas para esta venta.
+        </div>
+
+      } @else {
+
+        <div class="delivery-table-container">
+
+          <table class="delivery-table">
+
+            <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Unidades entregadas</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+              @for (delivery of deliveries; track delivery.id) {
+
+                <tr>
+
+                  <td>
+                    {{ delivery.createdAt | date:'dd/MM/yyyy' }}
+                  </td>
+
+                  <td>
+                    {{ delivery.createdAt | date:'HH:mm:ss' }}
+                  </td>
+
+                  <td>
+                <span class="delivery-quantity">
+                  {{ delivery.units }}
+                </span>
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      }
+
+    </section>
+
+
+    <!-- CODIGO QR -->
+
+    <section class="qr-section">
+
+      <div class="section-header">
+        <h2>Código QR</h2>
+      </div>
+
+      <div class="qr-placeholder">
+
+        <div class="qr-icon">
+          QR
+        </div>
+
+        <h3>
+          Código QR de la venta
+        </h3>
+
+        <p>
+          Próximamente podrás generar y consultar
+          el código QR asociado a esta venta.
+        </p>
+
+      </div>
+
+    </section>
+
+  }
+
+</div>
