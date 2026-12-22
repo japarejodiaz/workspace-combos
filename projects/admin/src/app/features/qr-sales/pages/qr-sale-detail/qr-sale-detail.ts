@@ -20,6 +20,14 @@ import { ComboSale }
 import { DeliveryLog }
   from '../../../../core/models/delivery-log.model';
 
+import * as QRCode from 'qrcode';
+
+import { environment }
+  from '../../../../../environments/environment';
+
+import { QrAccessResponse }
+  from '../../../../core/models/qr-access.model';
+
 @Component({
   selector: 'app-qr-sale-detail',
   standalone: true,
@@ -50,6 +58,18 @@ export class QrSaleDetailComponent implements OnInit {
   loadingDeliveries = true;
 
   deliveriesError = '';
+
+  qrImage: string | null = null;
+
+  qrAccess: QrAccessResponse | null = null;
+
+  generatingQr = false;
+
+  revokingQr = false;
+
+  qrError = '';
+
+  qrMessage = '';
 
   ngOnInit(): void {
 
@@ -149,6 +169,172 @@ export class QrSaleDetailComponent implements OnInit {
 
       });
 
+  }
+
+
+  generateQr(): void {
+
+    if (!this.sale || this.generatingQr) {
+      return;
+    }
+
+    const saleId = this.sale.id;
+
+    const replacingExistingQr =
+      this.qrAccess !== null;
+
+    if (replacingExistingQr) {
+
+      const confirmed = window.confirm(
+        'Se invalidará el QR anterior. ¿Deseas continuar?',
+      );
+
+      if (!confirmed) {
+        return;
+      }
+    }
+
+    this.generatingQr = true;
+    this.qrError = '';
+    this.qrMessage = '';
+
+    this.qrSalesService
+      .generateQrAccess(saleId)
+      .subscribe({
+
+        next: async response => {
+
+          // El token se recibe solamente al generarlo.
+
+          this.qrAccess = response;
+
+          const publicUrl =
+            `${environment.publicQrBaseUrl}/${encodeURIComponent(response.token)}`;
+
+          try {
+
+            this.qrImage =
+              await QRCode.toDataURL(
+                publicUrl,
+                {
+                  width: 320,
+                  margin: 2,
+                  errorCorrectionLevel: 'M',
+                },
+              );
+
+            this.qrMessage =
+              'Código QR generado correctamente. Descárgalo para conservarlo.';
+
+          } catch (error) {
+
+            console.error(
+              'Error al generar imagen QR',
+              error,
+            );
+
+            this.qrImage = null;
+
+            this.qrError =
+              'El acceso se creó, pero no se pudo generar la imagen. Deberás regenerarlo para obtener otro QR.';
+          } finally {
+
+            this.generatingQr = false;
+
+            this.cdr.markForCheck();
+          }
+        },
+
+        error: error => {
+
+          console.error(
+            'Error al generar acceso QR',
+            error,
+          );
+
+          this.qrError =
+            'No fue posible generar el acceso QR.';
+
+          this.generatingQr = false;
+
+          this.cdr.markForCheck();
+        },
+
+      });
+  }
+
+
+  downloadQr(): void {
+
+    if (!this.qrImage || !this.sale) {
+      return;
+    }
+
+    const link = document.createElement('a');
+
+    link.href = this.qrImage;
+
+    link.download =
+      `combo-${this.sale.comboCode}-${this.sale.id}.png`;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+  }
+
+  revokeQr(): void {
+
+    if (!this.sale || this.revokingQr) {
+      return;
+    }
+
+    const confirmed = window.confirm(
+      '¿Deseas revocar este QR? El código dejará de funcionar.',
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.revokingQr = true;
+    this.qrError = '';
+    this.qrMessage = '';
+
+    this.qrSalesService
+      .revokeQrAccess(this.sale.id)
+      .subscribe({
+
+        next: () => {
+
+          this.qrImage = null;
+          this.qrAccess = null;
+
+          this.qrMessage =
+            'El acceso QR fue revocado correctamente.';
+
+          this.revokingQr = false;
+
+          this.cdr.markForCheck();
+        },
+
+        error: error => {
+
+          console.error(
+            'Error al revocar QR',
+            error,
+          );
+
+          this.qrError =
+            'No fue posible revocar el acceso QR.';
+
+          this.revokingQr = false;
+
+          this.cdr.markForCheck();
+        },
+
+      });
   }
 
 }

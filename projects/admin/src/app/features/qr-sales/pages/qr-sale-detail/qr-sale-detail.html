@@ -287,31 +287,120 @@
 
 
     <!-- CODIGO QR -->
+      <!-- CODIGO QR -->
 
     <section class="qr-section">
 
       <div class="section-header">
-        <h2>Código QR</h2>
+        <h2>Código QR de la venta</h2>
       </div>
 
-      <div class="qr-placeholder">
+      <div class="qr-actions">
 
-        <div class="qr-icon">
-          QR
+        <button
+          type="button"
+          class="back-button"
+          [disabled]="generatingQr || revokingQr"
+          (click)="generateQr()">
+
+          @if (generatingQr) {
+            Generando...
+          } @else if (qrImage) {
+            Regenerar QR
+          } @else {
+            Generar QR
+          }
+
+        </button>
+
+        @if (qrImage) {
+
+          <button
+            type="button"
+            class="qr-secondary-button"
+            (click)="downloadQr()">
+
+            Descargar PNG
+
+          </button>
+
+          <button
+            type="button"
+            class="qr-danger-button"
+            [disabled]="revokingQr"
+            (click)="revokeQr()">
+
+            @if (revokingQr) {
+              Revocando...
+            } @else {
+              Revocar QR
+            }
+
+          </button>
+
+        }
+
+      </div>
+
+      @if (qrError) {
+
+        <div class="error-panel" role="alert">
+          {{ qrError }}
         </div>
 
-        <h3>
-          Código QR de la venta
-        </h3>
+      }
 
-        <p>
-          Próximamente podrás generar y consultar
-          el código QR asociado a esta venta.
-        </p>
+      @if (qrMessage) {
 
-      </div>
+        <div class="qr-success-message" role="status">
+          {{ qrMessage }}
+        </div>
+
+      }
+
+      @if (qrImage) {
+
+        <div class="qr-placeholder">
+
+          <img
+            [src]="qrImage"
+            alt="Código QR de la venta"
+            class="qr-image">
+
+          <h3>
+            QR generado correctamente
+          </h3>
+
+          <p>
+            Descarga el código QR para entregarlo al cliente.
+          </p>
+
+        </div>
+
+      } @else {
+
+        <div class="qr-placeholder">
+
+          <div class="qr-icon">
+            QR
+          </div>
+
+          <h3>
+            Código QR de la venta
+          </h3>
+
+          <p>
+            Genera un código QR para que el cliente
+            pueda consultar sus consumos.
+          </p>
+
+        </div>
+
+      }
 
     </section>
+
+
 
   }
 

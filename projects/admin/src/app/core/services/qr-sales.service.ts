@@ -9,7 +9,11 @@ import { ComboSale }
   from '../models/combo-sale.model';
 
 import { DeliveryLog }
-  from '../models/delivery-log.model';
+  from '../models/delivery-log.model'
+
+import { QrAccessResponse }
+  from '../models/qr-access.model';
+
 
 export interface ComboSaleFilters {
   status?: 'OPEN' | 'CLOSED';
@@ -26,6 +30,10 @@ export class QrSalesService {
     private readonly http: HttpClient,
   ) {}
 
+  /**
+   * Get sales with optional filters.
+   * @param filters
+   */
   getSales(
     filters: ComboSaleFilters = {},
   ): Observable<ComboSale[]> {
@@ -59,6 +67,10 @@ export class QrSalesService {
     );
   }
 
+  /**
+   * Get a specific sale by its ID.
+   * @param id
+   */
   getSaleById(
     id: string,
   ): Observable<ComboSale> {
@@ -69,12 +81,46 @@ export class QrSalesService {
 
   }
 
+  /**
+   * Get the delivery logs for a specific sale.
+   * @param saleId
+   */
   getDeliveries(
     saleId: string,
   ): Observable<DeliveryLog[]> {
 
     return this.http.get<DeliveryLog[]>(
       `${environment.apiUrl}/combo-sales/${encodeURIComponent(saleId)}/deliveries`,
+    );
+
+  }
+
+  /**
+   * generate QR access for a specific sale.
+   * @param saleId
+   */
+
+  generateQrAccess(
+    saleId: string,
+  ): Observable<QrAccessResponse> {
+
+    return this.http.post<QrAccessResponse>(
+      `${environment.apiUrl}/combo-sales/${encodeURIComponent(saleId)}/qr-access`,
+      {},
+    );
+
+  }
+
+  /**
+   * Revoke QR access for a specific sale.
+   * @param saleId
+   */
+  revokeQrAccess(
+    saleId: string,
+  ): Observable<void> {
+
+    return this.http.delete<void>(
+      `${environment.apiUrl}/combo-sales/${encodeURIComponent(saleId)}/qr-access`,
     );
 
   }
