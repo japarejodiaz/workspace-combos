@@ -1,0 +1,84 @@
+<div class="client-page">
+
+  <header class="client-header">
+
+    <h1>Mis Cervezas</h1>
+
+    <p>Consulta tus consumos disponibles</p>
+
+  </header>
+
+  @if (loading) {
+
+    <div class="message-card">
+      Consultando tu consumo...
+    </div>
+
+  } @else if (error) {
+
+    <div class="message-card error" role="alert">
+      {{ error }}
+    </div>
+
+  } @else if (consumption; as data) {
+
+    <section class="combo-card">
+
+      <span class="label">Tu combo</span>
+
+      <h2>{{ data.comboName }}</h2>
+
+      <span
+        class="status"
+        [class.closed]="data.status === 'CLOSED'">
+
+        @if (data.status === 'OPEN') {
+          Activo
+        } @else {
+          Finalizado
+        }
+
+      </span>
+
+    </section>
+
+    <section class="balance-card">
+
+      <p>Cervezas disponibles</p>
+
+      <h2>{{ data.pendingUnits }}</h2>
+
+      <span>Unidades pendientes por consumir</span>
+
+    </section>
+
+    <section class="summary-grid">
+
+      <div class="summary-card">
+
+        <span>Compradas</span>
+
+        <strong>{{ data.totalUnits }}</strong>
+
+      </div>
+
+      <div class="summary-card">
+
+        <span>Entregadas</span>
+
+        <strong>{{ data.deliveredUnits }}</strong>
+
+      </div>
+
+    </section>
+
+    <footer class="client-footer">
+
+      Presenta tu código QR al personal
+      para retirar tus cervezas.
+
+    </footer>
+
+  }
+
+</div>

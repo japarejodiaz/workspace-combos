@@ -5,6 +5,6 @@ export const environment = {
   apiUrl:
     'http://localhost:3000/api/v1',
 
-  publicQrBaseUrl: 'http://localhost:4200/q',
+  publicQrBaseUrl: 'http://192.168.10.5:4201/q',
 
 };

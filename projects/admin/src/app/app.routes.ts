@@ -14,8 +14,6 @@ import { ProductListComponent } from './features/products/pages/product-list/pro
 import { InventoryListComponent } from './features/inventory/pages/inventory-list/inventory-list'
 import { QrSaleDetailComponent }
   from './features/qr-sales/pages/qr-sale-detail/qr-sale-detail';
-import { QrConsumptionComponent }
-  from './features/qr/pages/qr-consumption/qr-consumption';
 
 export const routes: Routes = [
 
